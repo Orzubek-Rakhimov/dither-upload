@@ -1,6 +1,6 @@
 {
   "name": "dither-upload",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Framework-agnostic image uploader with a progressive dither reveal effect tied to upload progress.",
   "license": "MIT",
   "author": "rakhimov",
