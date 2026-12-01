@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "dither-upload",
+  "homepage": "https://github.com/your-name/dither-upload",
+  "items": [
+    {
+      "name": "dither-upload",
+      "type": "registry:component",
+      "title": "Dither Upload",
+      "description": "Image uploader whose preview dithers in as the bytes go up. Built on the dither-upload package.",
+      "dependencies": ["dither-upload", "lucide-react"],
+      "registryDependencies": ["button"],
+      "files": [
+        {
+          "path": "registry/new-york/dither-upload/dither-upload.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dither-upload-gallery",
+      "type": "registry:component",
+      "title": "Dither Upload Gallery",
+      "description": "Multi-image uploader: each tile dithers in as its own upload progresses. Built on the dither-upload package.",
+      "dependencies": ["dither-upload", "lucide-react"],
+      "registryDependencies": ["button"],
+      "files": [
+        {
+          "path": "registry/new-york/dither-upload/dither-upload-gallery.tsx",
+          "type": "registry:component"
+        }
+      ]
+    }
+  ]
+}

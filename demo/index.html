@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>dither-upload demo</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh;
+    background: #efeeeb;
+    font: 13px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: #1a1917;
+    display: grid; place-items: center; padding: 48px 20px;
+  }
+  main { width: min(560px, 100%); display: grid; gap: 22px; }
+  h1 { font-size: 15px; margin: 0; letter-spacing: -.01em; }
+  p { margin: 4px 0 0; color: #6f6b63; }
+  code { font-family: ui-monospace, Menlo, monospace; font-size: 12px; }
+  .controls { display: grid; gap: 10px; padding: 14px; border-radius: 12px; background: #f7f6f3; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
+  .controls label { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .controls input[type=range] { flex: 1; accent-color: #1a1917; }
+  output { font-variant-numeric: tabular-nums; width: 70px; text-align: right; color: #6f6b63; }
+  button.sample {
+    font: inherit; font-weight: 600; cursor: pointer; padding: 8px 12px; border-radius: 8px;
+    border: 0; background: #1a1917; color: #fff;
+  }
+  select { font: inherit; padding: 3px 6px; border-radius: 6px; border: 1px solid #d6d2ca; background: #fff; }
+  pre { margin: 0; max-height: 96px; overflow: auto; font: 11px/1.6 ui-monospace, Menlo, monospace; color: #6f6b63; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>dither-upload</h1>
+    <p>Drop an image, or use the sample. The network here is simulated, so you can change the speed or make it fail.</p>
+    <p><a href="./shadcn.html" style="color: inherit">React + shadcn/ui demo →</a></p>
+  </header>
+
+  <dither-upload></dither-upload>
+
+  <section class="controls">
+    <button class="sample" id="sample" type="button">Try sample image</button>
+    <label>Upload speed <input id="speed" type="range" min="0.3" max="8" step="0.1" value="1.5" /><output id="speed-out"></output></label>
+    <label>Simulate failure <input id="fail" type="checkbox" /></label>
+    <label>Language
+      <select id="locale"><option value="en">English</option><option value="uz">O‘zbekcha</option><option value="ru">Русский</option></select>
+    </label>
+    <pre id="log"></pre>
+  </section>
+
+  <header>
+    <h1>Multiple files</h1>
+    <p><code>&lt;dither-upload multiple max-files="12"&gt;</code>: each tile dithers in with its own upload, three at a time.</p>
+  </header>
+  <dither-upload id="gallery" multiple max-files="12"></dither-upload>
+  <section class="controls">
+    <button class="sample" id="samples" type="button">Try 6 sample images</button>
+  </section>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

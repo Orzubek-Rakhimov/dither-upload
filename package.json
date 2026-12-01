@@ -1,0 +1,92 @@
+{
+  "name": "dither-upload",
+  "version": "0.1.0",
+  "description": "Framework-agnostic image uploader with a progressive dither reveal effect tied to upload progress.",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@12.23.0",
+  "sideEffects": [
+    "./dist/element.js",
+    "./dist/element.cjs",
+    "./src/element/index.ts"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/types/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/types/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./element": {
+      "import": {
+        "types": "./dist/types/element/index.d.ts",
+        "default": "./dist/element.js"
+      },
+      "require": {
+        "types": "./dist/types/element/index.d.cts",
+        "default": "./dist/element.cjs"
+      }
+    },
+    "./react": {
+      "import": {
+        "types": "./dist/types/react/index.d.ts",
+        "default": "./dist/react.js"
+      },
+      "require": {
+        "types": "./dist/types/react/index.d.cts",
+        "default": "./dist/react.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup && tsc -p tsconfig.build.json && node scripts/fix-dts.mjs dist/types",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.registry.json && tsc --noEmit -p tsconfig.demo.json",
+    "registry:build": "pnpm dlx shadcn@latest build",
+    "test": "vitest run",
+    "demo": "node demo/build.mjs"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "keywords": [
+    "upload",
+    "dropzone",
+    "dither",
+    "image",
+    "progress",
+    "web-component",
+    "react"
+  ],
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.0.1",
+    "lucide-react": "^1.84.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.1",
+    "tailwindcss": "^4.3.5",
+    "tsup": "^9.0.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

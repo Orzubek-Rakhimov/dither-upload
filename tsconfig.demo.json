@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "dither-upload": ["./src/index.ts"],
+      "dither-upload/react": ["./src/react/index.tsx"],
+      "@/*": ["./demo/shadcn/*"]
+    }
+  },
+  "include": ["demo"]
+}
