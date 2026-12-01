@@ -147,7 +147,9 @@ function App() {
           <h1 className="text-2xl font-semibold tracking-tight">dither-upload × shadcn/ui</h1>
           <p className="text-muted-foreground max-w-xl text-sm">
             A stock shadcn theme (Tailwind v4, oklch colors). Switch light/dark and the accent color: the canvases follow.
-            The network is simulated. <a className="text-foreground underline underline-offset-4" href="./index.html">Web Component demo →</a>
+            The network is simulated. <a className="text-foreground underline underline-offset-4" href="./index.html">Web Component demo →</a>{' '}
+            · <a className="text-foreground underline underline-offset-4" href="https://github.com/Orzubek-Rakhimov/dither-upload">GitHub</a>{' '}
+            · <code className="font-mono text-xs">npm i dither-upload</code>
           </p>
         </div>
         <Button variant="outline" size="icon" onClick={() => setDark((d) => !d)} aria-label="Toggle dark mode">

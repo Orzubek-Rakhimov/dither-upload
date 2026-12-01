@@ -1,5 +1,7 @@
 # dither-upload
 
+**[Live demo](https://orzubek-rakhimov.github.io/dither-upload/)** · [React + shadcn/ui demo](https://orzubek-rakhimov.github.io/dither-upload/shadcn.html) · [npm](https://www.npmjs.com/package/dither-upload)
+
 Framework-agnostic image uploader where the preview **dithers in as the bytes go up**: coarse 1-bit blocks → grayscale → colour dither → crisp image, in glitchy regions that resolve at different speeds. It also has a dot-matrix halo that follows the dragged file, a dithered progress bar, and a dissolve when the file is removed.
 
 - **Headless core**: state machine, validation, speed/ETA, abort and retry. It has no DOM dependency.
@@ -169,11 +171,11 @@ Colors can be any CSS color, including the `oklch()` values Tailwind v4 uses. Li
 You can also get the component as source code in your project, built from the pieces above with your `Button`, `cn` and Tailwind tokens:
 
 ```bash
-npx shadcn@latest add https://<your-registry-host>/r/dither-upload.json          # single image
-npx shadcn@latest add https://<your-registry-host>/r/dither-upload-gallery.json  # multiple images
+npx shadcn@latest add https://orzubek-rakhimov.github.io/dither-upload/r/dither-upload.json          # single image
+npx shadcn@latest add https://orzubek-rakhimov.github.io/dither-upload/r/dither-upload-gallery.json  # multiple images
 ```
 
-(Maintainers: `pnpm registry:build` writes `public/r/dither-upload.json` from [registry.json](registry.json). Host that folder anywhere static.)
+(Maintainers: `pnpm registry:build` writes `public/r/*.json` from [registry.json](registry.json). The Pages workflow publishes it with the demos on every push to `main`.)
 
 ## Transports
 

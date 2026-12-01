@@ -1,2 +1,4 @@
 allowBuilds:
   esbuild: false
+  # Only used by Tailwind's --watch mode; the one-shot demo build doesn't need it.
+  '@parcel/watcher': false

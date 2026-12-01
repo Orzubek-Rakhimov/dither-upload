@@ -1,0 +1,66 @@
+# Builds the live demos and the shadcn registry, and publishes them to GitHub Pages:
+#   https://orzubek-rakhimov.github.io/dither-upload/              Web Component demo
+#   https://orzubek-rakhimov.github.io/dither-upload/shadcn.html   React + shadcn/ui demo
+#   https://orzubek-rakhimov.github.io/dither-upload/r/*.json      shadcn registry (npx shadcn add …)
+name: Deploy demo to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4 # version comes from "packageManager" in package.json
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Test
+        run: pnpm typecheck && pnpm test
+
+      - name: Build demos
+        run: pnpm demo
+
+      - name: Build shadcn registry
+        run: pnpm registry:build
+
+      - name: Assemble site
+        run: |
+          mkdir -p _site
+          cp demo/dist/index.html demo/dist/shadcn.html _site/
+          cp -r public/r _site/r
+          touch _site/.nojekyll
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
