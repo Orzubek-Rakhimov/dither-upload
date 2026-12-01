@@ -259,7 +259,8 @@ describe('registry: DitherUploadGallery', () => {
     const root = createRoot(host);
     await act(async () =>
       root.render(
-        <DitherUploadGallery transport={t.transport} decode={async () => fakeImage} maxFiles={4} effect={{ removeDuration: 30, minDuration: 30 }} />,
+        // Dissolve long enough to observe mid-way even on a slow machine; reveal short to keep the test fast.
+        <DitherUploadGallery transport={t.transport} decode={async () => fakeImage} maxFiles={4} effect={{ removeDuration: 500, minDuration: 30 }} />,
       ),
     );
     expect(host.textContent).toContain('Drag images here');
@@ -282,7 +283,7 @@ describe('registry: DitherUploadGallery', () => {
     await act(async () => removeA.click());
     expect(host.querySelectorAll('[title$=".png"]')).toHaveLength(3); // still dissolving
     await act(async () => {
-      await new Promise((r) => setTimeout(r, 120));
+      await new Promise((r) => setTimeout(r, 800));
     });
     expect(host.querySelectorAll('[title$=".png"]')).toHaveLength(2);
     expect(host.textContent).toContain('2 of 2 uploaded');

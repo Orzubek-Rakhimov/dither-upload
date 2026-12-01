@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "dither-upload",
-  "homepage": "https://github.com/your-name/dither-upload",
+  "homepage": "https://github.com/Orzubek-Rakhimov/dither-upload",
   "items": [
     {
       "name": "dither-upload",

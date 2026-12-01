@@ -3,6 +3,15 @@
   "version": "0.1.0",
   "description": "Framework-agnostic image uploader with a progressive dither reveal effect tied to upload progress.",
   "license": "MIT",
+  "author": "rakhimov",
+  "homepage": "https://github.com/Orzubek-Rakhimov/dither-upload#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Orzubek-Rakhimov/dither-upload.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Orzubek-Rakhimov/dither-upload/issues"
+  },
   "type": "module",
   "packageManager": "pnpm@12.23.0",
   "sideEffects": [
@@ -53,7 +62,8 @@
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.registry.json && tsc --noEmit -p tsconfig.demo.json",
     "registry:build": "pnpm dlx shadcn@latest build",
     "test": "vitest run",
-    "demo": "node demo/build.mjs"
+    "demo": "node demo/build.mjs",
+    "prepublishOnly": "pnpm typecheck && pnpm test && pnpm build"
   },
   "peerDependencies": {
     "react": ">=18"
